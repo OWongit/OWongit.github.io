@@ -3,7 +3,7 @@
         "id": "DAQ_Rev2",
         "title": "Improved Data Acquisition System Rev 2 - Hardware",
         "purpose": "Society for Advanced Rocket Propulsion",
-        "githubLink": "https://github.com/OWongit/DAQ_software",
+        "githubLink": "https://github.com/OWongit/DAQ_Hardware",
         "images": [
             "SCHEMATIC.png",
             "LAYOUT.png",
@@ -83,7 +83,7 @@
         "id": "Business_Card",
         "purpose": "Personal Project",
         "title": "PCB Business Card with NFC",
-        "githubLink": "",
+        "githubLink": "https://github.com/OWongit/PCB_Business_Card",
         "images": [
             "SCHEMATIC.png",
             "LAYOUT.png",
