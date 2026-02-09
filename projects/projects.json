@@ -22,6 +22,16 @@
         ]
     },
     {
+        "id": "DAQ_Enclosure",
+        "title": "Improved Data Acquisition System Rev 2 - Enclosure",
+        "purpose": "Society for Advanced Rocket Propulsion",
+        "githubLink": "",
+        "images": [
+            "internals.png",
+            "connectors.png"
+        ]
+    },
+    {
         "id": "Zap_MTS",
         "title": "High Voltage Capacitor Test Controller",
         "purpose": "Zap Energy, Inc.",
