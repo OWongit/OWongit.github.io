@@ -54,6 +54,16 @@
         ]
     },
     {
+        "id": "House_Cams",
+        "purpose": "Personal Project",
+        "title": "Unifi Viewport Alternative - Security Cam Display",
+        "githubLink": "https://github.com/OWongit/Unifi-Viewport-Alternative",
+        "images": [
+            "cams_vid.gif",
+            "MONITOR.png"
+        ]
+    },
+    {
         "id": "Relay_Switch",
         "title": "Valve Actuation Switch for Launch Controller",
         "purpose": "Society for Advanced Rocket Propulsion",
@@ -99,16 +109,6 @@
             "LAYOUT.png",
             "FRONT.png",
             "NFC.png"
-        ]
-    },
-    {
-        "id": "House_Cams",
-        "purpose": "Personal Project",
-        "title": "Unifi Viewport Alternative - Security Cam Display",
-        "githubLink": "https://github.com/OWongit/Unifi-Viewport-Alternative",
-        "images": [
-            "cams_vid.gif",
-            "MONITOR.png"
         ]
     },
     {
