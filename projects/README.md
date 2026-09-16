@@ -36,7 +36,8 @@ Edit `projects.json` to add or modify projects:
             "Image1.png",
             "image2.png",
             "my-screenshot.png",
-            "photo.jpg"
+            "photo.jpg",
+            "datasheet.pdf"
         ]
     }
 ]
@@ -45,7 +46,7 @@ Edit `projects.json` to add or modify projects:
 - `id`: Folder name (must match the folder name)
 - `title`: Display title for the project
 - `githubLink`: Optional GitHub repository link
-- `images`: Array of image filenames (in order of display)
+- `images`: Array of image and PDF filenames (in order of display)
 
 **Note:** You can also use the old format with `imageCount` (for numbered images like `image1.png`, `image2.png`, etc.), but specifying filenames directly gives you more control.
 
@@ -57,6 +58,22 @@ Edit `projects.json` to add or modify projects:
   - 4 images = 2x2 grid
   - 5 images = 3 on top row, 2 on bottom row
   - Other counts are automatically formatted
+
+## PDF Files
+
+Drop a `.pdf` into the project folder and list it in `images` alongside the image
+filenames. Anything ending in `.pdf` is detected automatically and rendered as a
+document tile:
+
+- The first page is drawn as the thumbnail, so it fills its grid cell like an image
+- A `PDF` badge in the top-right corner shows the page count
+- It takes the next letter (`a`, `b`, `c`, ...) and is described in `description.txt`
+  the same way as an image
+- Clicking it opens the file in a new tab (images are not clickable)
+
+Rendering uses [pdf.js](https://mozilla.github.io/pdf.js/) from cdnjs, loaded on demand
+only on pages that contain a PDF. If it can't be reached, the tile falls back to a link
+that opens the file directly.
 
 ## description.txt Format
 
@@ -79,5 +96,5 @@ d. Deployment and performance metrics
 - You can also use the old format "Image 1:", "Image 2:", etc. (it will be converted to letters automatically)
 - All other text is treated as the main project description
 - Text appears after the images on the webpage
-- Images are automatically labeled with lowercase letters (a, b, c, d, etc.) in the top-left corner
+- Images and PDFs are automatically labeled with lowercase letters (a, b, c, d, etc.) in the top-left corner
 

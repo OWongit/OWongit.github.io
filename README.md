@@ -12,7 +12,8 @@ The entire project is built with vanilla HTML, CSS, and JavaScript, no framework
 
 - Fully responsive design for all devices
 - Easy configuration through JSON and text files
-- Support for PNG, GIF, and JPG images
+- Support for PNG, GIF, and JPG images, plus embedded PDF documents
+- Click a PDF to open the file in a new tab
 - Automatic grid layouts for images
 - Rich project descriptions with image annotations
 - Optional GitHub repository links
@@ -35,7 +36,7 @@ Modify the CSS in `index.html` to change colors, fonts, and layout. The default 
 ### Add Projects
 
 1. Create a folder for each project in the `projects/` directory
-2. Add your images (PNG, GIF, or JPG) to each project folder
+2. Add your images (PNG, GIF, or JPG) or documents (PDF) to each project folder
 3. Create a `description.txt` file with your project description
 4. Update `projects/projects.json` with project details:
 
@@ -46,10 +47,21 @@ Modify the CSS in `index.html` to change colors, fonts, and layout. The default 
         "title": "Project Title",
         "purpose": "Company or Personal Project",
         "githubLink": "https://github.com/username/repo",
-        "images": ["image1.png", "image2.gif"]
+        "images": ["image1.png", "image2.gif", "datasheet.pdf"]
     }
 ]
 ```
+
+### PDF Files
+
+Any entry in `images` that ends in `.pdf` is rendered as a document tile instead of an
+image. The first page is drawn as a preview (via [pdf.js](https://mozilla.github.io/pdf.js/),
+loaded from cdnjs only when a project actually contains a PDF), and the tile is labeled with
+a `PDF` badge and its page count. PDFs are lettered and described in `description.txt`
+exactly like images.
+
+Clicking a PDF tile opens the file in a new tab, where the browser's own PDF viewer
+handles paging, zoom, printing, and downloading. Image tiles are not clickable.
 
 ### Project Descriptions
 

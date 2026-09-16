@@ -44,16 +44,6 @@
         ]
     },
     {
-        "id": "DebugStream",
-        "purpose": "Zonar Systems, Inc.",
-        "title": "Debug Terminal for Telematics Control Unit",
-        "githubLink": "",
-        "images": [
-            "DebugStream_GUI.png",
-            "V4.png"
-        ]
-    },
-    {
         "id": "House_Cams",
         "purpose": "Personal Project",
         "title": "Unifi Viewport Alternative - Security Cam Display",
@@ -61,6 +51,25 @@
         "images": [
             "cams_vid.gif",
             "MONITOR.png"
+        ]
+    },
+    {
+        "id": "Blue Origin",
+        "purpose": "University of Washington and Blue Origin Senior Capstone",
+        "title": "Evaluation of High-Frequency Substrates for Antenna Designs",
+        "githubLink": "",
+        "images": [
+            "Blue-Origin-EVALUATION-OF-HIGH-FREQUENCY-SUBSTRATES-1.pdf"
+        ]
+    },
+    {
+        "id": "DebugStream",
+        "purpose": "Zonar Systems, Inc.",
+        "title": "Debug Terminal for Telematics Control Unit",
+        "githubLink": "",
+        "images": [
+            "DebugStream_GUI.png",
+            "V4.png"
         ]
     },
     {

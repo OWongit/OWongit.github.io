@@ -334,6 +334,66 @@
             color: #1a1b26;
         }
 
+        /* PDF Tiles */
+        .pdf-link {
+            display: block;
+            width: 100%;
+            line-height: 0;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .pdf-link:focus-visible {
+            outline: 3px solid #7aa2f7;
+            outline-offset: 2px;
+        }
+
+        .pdf-badge {
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            background-color: rgba(187, 154, 247, 0.8);
+            color: #1a1b26;
+            padding: 3px 8px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            z-index: 10;
+        }
+
+        .pdf-thumb-container {
+            min-height: 140px;
+            background-color: #1f2335;
+            border: 1px solid #414868;
+        }
+
+        .pdf-thumb-container.is-ready {
+            min-height: 0;
+            background: none;
+            border: none;
+        }
+
+        .pdf-thumb {
+            display: block;
+            width: 100%;
+            height: auto;
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .pdf-status {
+            display: block;
+            padding: 45px 15px;
+            text-align: center;
+            color: #a9b1d6;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .pdf-status a {
+            color: #7aa2f7;
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .hero h1 {
@@ -407,7 +467,7 @@
                 <a href="https://github.com/OWongit" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
             
-            <button class="pdf-button" onclick="downloadPDF()">Download Portfolio as PDF</button>
+            <button class="pdf-button" onclick="downloadResume()">Download Resume as PDF</button>
         </div>
     </section>
 
@@ -421,6 +481,179 @@
     </section>
 
     <script>
+        // pdf.js is loaded on demand, only when a project actually contains a PDF
+        const PDFJS_VERSION = '3.11.174';
+        const PDFJS_SCRIPT = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.min.js`;
+        const PDFJS_WORKER = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.js`;
+
+        let pdfjsPromise = null;
+        const pdfDocumentCache = new Map();
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function isPdfFile(name) {
+            return /\.pdf$/i.test(String(name).trim());
+        }
+
+        function loadPdfJs() {
+            if (pdfjsPromise) {
+                return pdfjsPromise;
+            }
+            pdfjsPromise = new Promise((resolve, reject) => {
+                if (window.pdfjsLib) {
+                    resolve(window.pdfjsLib);
+                    return;
+                }
+                const script = document.createElement('script');
+                script.src = PDFJS_SCRIPT;
+                script.onload = () => {
+                    if (!window.pdfjsLib) {
+                        reject(new Error('pdf.js loaded but did not initialize'));
+                        return;
+                    }
+                    window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+                    resolve(window.pdfjsLib);
+                };
+                script.onerror = () => reject(new Error('pdf.js could not be loaded'));
+                document.head.appendChild(script);
+            });
+            return pdfjsPromise;
+        }
+
+        // One parsed document per file, shared by the thumbnail and the viewer
+        function getPdfDocument(src) {
+            if (!pdfDocumentCache.has(src)) {
+                pdfDocumentCache.set(
+                    src,
+                    loadPdfJs()
+                        .then(lib => lib.getDocument(src).promise)
+                        .catch(error => {
+                            pdfDocumentCache.delete(src);
+                            throw error;
+                        })
+                );
+            }
+            return pdfDocumentCache.get(src);
+        }
+
+        // A 48x36 in poster has to land in a ~1000 px tile. Rasterizing straight to that size
+        // single-samples the glyphs, so the page is rendered 2x oversize and filtered down here,
+        // giving each output pixel a clean 4-sample average. Two things measurably hurt instead of
+        // help: letting CSS do the shrink (a cheap bilinear tap that skips most source pixels), and
+        // larger factors, which blur more than they resolve.
+        const OVERSAMPLE = 2;
+        const MAX_CANVAS_EDGE = 8192;   // browsers refuse canvases larger than this
+        const MAX_CANVAS_PIXELS = 24e6; // and get unhappy well before their area limit
+
+        // Render a pdf.js page into a canvas sized for a given CSS width
+        async function renderPageToCanvas(page, canvas, cssWidth) {
+            const unscaled = page.getViewport({ scale: 1 });
+            const aspect = unscaled.height / unscaled.width;
+            const cssHeight = cssWidth * aspect;
+
+            // The canvas is displayed at CSS size, so device pixels are all that is worth storing
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const targetWidth = Math.round(cssWidth * dpr);
+            const targetHeight = Math.round(cssHeight * dpr);
+
+            // Oversample as far as the canvas limits allow, never below 1:1
+            const factor = Math.max(1, Math.min(
+                OVERSAMPLE,
+                MAX_CANVAS_EDGE / targetWidth,
+                MAX_CANVAS_EDGE / targetHeight,
+                Math.sqrt(MAX_CANVAS_PIXELS / (targetWidth * targetHeight))
+            ));
+
+            canvas.width = targetWidth;
+            canvas.height = targetHeight;
+            canvas.style.width = `${Math.round(cssWidth)}px`;
+            canvas.style.height = `${Math.round(cssHeight)}px`;
+
+            const renderWidth = Math.round(targetWidth * factor);
+            const renderHeight = Math.round(targetHeight * factor);
+            const viewport = page.getViewport({ scale: renderWidth / unscaled.width });
+
+            if (factor < 1.05) {
+                await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+                return;
+            }
+
+            const offscreen = document.createElement('canvas');
+            offscreen.width = renderWidth;
+            offscreen.height = renderHeight;
+            await page.render({ canvasContext: offscreen.getContext('2d'), viewport }).promise;
+
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            // createImageBitmap resizes with a real filter; drawImage is the fallback
+            if (typeof createImageBitmap === 'function') {
+                try {
+                    const bitmap = await createImageBitmap(offscreen, {
+                        resizeWidth: targetWidth,
+                        resizeHeight: targetHeight,
+                        resizeQuality: 'high'
+                    });
+                    ctx.drawImage(bitmap, 0, 0);
+                    if (bitmap.close) bitmap.close();
+                    return;
+                } catch (error) {
+                    // fall through to drawImage
+                }
+            }
+            ctx.drawImage(offscreen, 0, 0, targetWidth, targetHeight);
+        }
+
+        // Replace a tile placeholder with a rendered first page
+        async function renderPdfThumbnail(container) {
+            const src = container.dataset.pdfSrc;
+            // Border-box: the placeholder's 1px border is gone once .is-ready lands, so measure
+            // the outer width, which is what the canvas ends up filling
+            const width = Math.max(Math.round(container.getBoundingClientRect().width), 200);
+
+            try {
+                const doc = await getPdfDocument(src);
+                const page = await doc.getPage(1);
+                const canvas = document.createElement('canvas');
+                canvas.className = 'pdf-thumb';
+                await renderPageToCanvas(page, canvas, width);
+
+                // Let the canvas track the grid cell instead of the width it was rendered at
+                canvas.style.width = '100%';
+                canvas.style.height = 'auto';
+
+                container.innerHTML = '';
+                container.appendChild(canvas);
+                container.classList.add('is-ready');
+                container.dataset.renderedWidth = String(width);
+
+                const item = container.closest('.project-image-item');
+                const badge = item ? item.querySelector('.pdf-badge') : null;
+                if (badge && doc.numPages > 1) {
+                    badge.textContent = `PDF · ${doc.numPages} pages ↗`;
+                }
+            } catch (error) {
+                console.error(`Error rendering PDF preview for ${src}:`, error);
+                container.innerHTML = '<span class="pdf-status">PDF preview unavailable.<br>Click to open the document.</span>';
+            }
+        }
+
+        // Thumbnails render one at a time so a project full of PDFs doesn't stall the page
+        async function renderPdfThumbnails() {
+            const containers = Array.from(document.querySelectorAll('.pdf-thumb-container'));
+            for (const container of containers) {
+                await renderPdfThumbnail(container);
+            }
+        }
+
         // Calculate grid class based on image count
         function getGridClass(count) {
             if (count <= 10) {
@@ -538,7 +771,8 @@
                 projectData.images.forEach((imageName, index) => {
                     images.push({
                         src: `${projectPath}/${imageName}`,
-                        alt: `${projectData.title} - Image ${index + 1}`
+                        alt: `${projectData.title} - Image ${index + 1}`,
+                        type: isPdfFile(imageName) ? 'pdf' : 'image'
                     });
                 });
             } else {
@@ -549,7 +783,8 @@
                     images.push({
                         src: `${projectPath}/image${i}.png`,
                         srcGif: `${projectPath}/image${i}.gif`,
-                        alt: `${projectData.title} - Image ${i}`
+                        alt: `${projectData.title} - Image ${i}`,
+                        type: 'image'
                     });
                 }
             }
@@ -593,15 +828,37 @@
                     let imagesHTML = '';
                     project.images.forEach((image, index) => {
                         const letter = String.fromCharCode(97 + index); // 97 is 'a' in ASCII
-                        // If srcGif exists (old format with both PNG and GIF), try PNG first, then GIF
-                        const errorHandler = image.srcGif 
-                            ? `this.onerror=null; this.src='${image.srcGif}';`
-                            : `this.src='https://via.placeholder.com/600x400/cccccc/666666?text=Image+${index + 1}+Not+Found';`;
+                        const src = escapeHtml(image.src);
+                        const alt = escapeHtml(image.alt);
+
+                        let mediaHTML;
+                        if (image.type === 'pdf') {
+                            // PDFs can't go in an <img>; pdf.js paints page 1 into a canvas
+                            // instead, and the tile links out to the file itself
+                            mediaHTML = `
+                                <a class="pdf-link" href="${src}" target="_blank" rel="noopener noreferrer"
+                                   title="Open in a new tab" aria-label="Open ${alt} in a new tab">
+                                    <div class="pdf-thumb-container" data-pdf-src="${src}">
+                                        <span class="pdf-status">Loading PDF preview&hellip;</span>
+                                    </div>
+                                </a>
+                                <div class="pdf-badge">PDF &#8599;</div>
+                            `;
+                        } else {
+                            // If srcGif exists (old format with both PNG and GIF), try PNG first, then GIF
+                            const errorHandler = image.srcGif 
+                                ? `this.onerror=null; this.src='${image.srcGif}';`
+                                : `this.src='https://via.placeholder.com/600x400/cccccc/666666?text=Image+${index + 1}+Not+Found';`;
+                            mediaHTML = `
+                                <img src="${src}" alt="${alt}" class="project-image" 
+                                     onerror="${errorHandler}">
+                            `;
+                        }
+
                         imagesHTML += `
                             <div class="project-image-item">
                                 <div class="project-image-label">${letter}.</div>
-                                <img src="${image.src}" alt="${image.alt}" class="project-image" 
-                                     onerror="${errorHandler}">
+                                ${mediaHTML}
                             </div>
                         `;
                     });
@@ -663,18 +920,36 @@
 
                     container.appendChild(projectDiv);
                 });
+
+                renderPdfThumbnails();
             } catch (error) {
                 console.error('Error loading projects:', error);
                 container.innerHTML = '<p>Error loading projects. Please check that projects/projects.json exists.</p>';
             }
         }
 
-        // PDF Download Functionality
-        function downloadPDF() {
+        // Thumbnails are raster canvases, so re-render them when the layout changes size
+        function watchThumbnailResizes() {
+            let resizeTimer = null;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    document.querySelectorAll('.pdf-thumb-container.is-ready').forEach(container => {
+                        const renderedWidth = Number(container.dataset.renderedWidth || 0);
+                        if (Math.abs(container.getBoundingClientRect().width - renderedWidth) > 40) {
+                            renderPdfThumbnail(container);
+                        }
+                    });
+                }, 250);
+            });
+        }
+
+        // Resume Download Functionality
+        function downloadResume() {
             // Create a temporary anchor element to download the PDF file
             const link = document.createElement('a');
-            link.href = 'owilhere_portfolio.pdf';
-            link.download = 'owilhere_portfolio.pdf';
+            link.href = 'Owen_Wilhere_Resume.pdf';
+            link.download = 'Owen_Wilhere_Resume.pdf';
             
             // Append to body, click, and remove
             document.body.appendChild(link);
@@ -684,6 +959,7 @@
 
         // Initialize on page load
         document.addEventListener('DOMContentLoaded', () => {
+            watchThumbnailResizes();
             renderProjects();
         });
     </script>
