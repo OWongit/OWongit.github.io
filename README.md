@@ -31,7 +31,27 @@ Edit `index.html` to update:
 
 ### Customize Styling
 
-Modify the CSS in `index.html` to change colors, fonts, and layout. The default theme uses a dark background with purple/blue accents.
+Modify the CSS in `index.html` to change colors, fonts, and layout. The default theme approximates
+the UniFi / Ubiquiti dark console look: a near-black page, lifted card surfaces separated by thin
+1px borders instead of shadows, white headings over grey body text, and a single blue accent on
+every interactive element. Type is IBM Plex Sans, loaded from Google Fonts in the `<head>` with a
+system sans-serif fallback stack.
+
+Every colour, radius and accent is a custom property in the `:root` block at the top of the
+stylesheet, so retheming means editing that one block rather than hunting through rules:
+
+```css
+--ui-bg: #141517;          /* page */
+--ui-surface: #1d1f23;     /* cards and hero */
+--ui-border: #32353b;      /* 1px dividers */
+--ui-accent: #006fff;      /* fills: buttons, chips */
+--ui-accent-text: #3d8bff; /* the same blue as text on a dark surface */
+```
+
+The hero carries a slight diagonal wash drawn from IBM's Carbon palette - Blue 90 into Blue 100,
+with a hint of Purple 70 at the far corner, the dark end of IBM's signature blue-to-purple. It is
+deliberately built from the dark end of the ramp so it tints the surface without lifting it enough
+to cost text contrast.
 
 ### Add Projects
 
