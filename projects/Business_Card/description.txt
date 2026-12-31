@@ -2,5 +2,5 @@ NFC-enabled business card that, when tapped with a smartphone, harvests energy f
 
 a. The NFC chip harvests energy from the phone’s field to generate VCC/VOUT, which drives a “phone detected” LED as a simple “powered by NFC” indicator. Its field-detect output controls a “read status” LED, illuminating only while NFC communication is active.
 b. Compact circuitry manages the NFC chip and LED behavior. No copper or components are placed inside the antenna loop to avoid degrading the RF signal.
-c. Photo of the business card.
-d. Photo of the business card function. 
+c. Assembled matte-black PCB featuring the planar NFC coil antenna on the right, compact SMD indicator circuitry in the lower corner, and status LEDs in the top left.
+d. Live tap test with a smartphone: energy harvested from the phone’s NFC field illuminates both amber status LEDs and triggers the iOS LinkedIn notification banner.

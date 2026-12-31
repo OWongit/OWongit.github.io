@@ -1,4 +1,4 @@
 Field-ready Pelican Case enclosure integrating a 120VAC-to-24VDC power architecture and Ethernet backhaul within a ruggedized, centrally managed enclosure.
 
 a. An internally contained 24VDC power supply and custom PCB, isolating AC mains from sensitive analog paths to minimize EMI and ensure thermal stability.
-b. The external interface features 11 ruggedized circular amphenol connectors for I/O and a weather-sealed RJ45 port(not shown in photo) for networked data transmission.
+b. The external interface features 11 ruggedized circular Amphenol connectors for I/O and a weather-sealed RJ45 port (not shown in photo) for networked data transmission.

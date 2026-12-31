@@ -46,7 +46,10 @@ Edit `projects.json` to add or modify projects:
 - `id`: Folder name (must match the folder name)
 - `title`: Display title for the project
 - `githubLink`: Optional GitHub repository link
-- `images`: Array of image and PDF filenames (in order of display)
+- `websiteLink`: Optional live website link (useful when the repository is private)
+- `tags`: Optional array of category strings (e.g., `["Hardware & RF", "Software"]`) — the sticky filter bar automatically generates pills from all tags across `projects.json`
+- `specs`: Optional array of short monospace technical tags rendered beneath the project title
+- `images`: Array of image (`.png`, `.jpg`, `.webp`, `.gif`), video (`.mp4`, `.webm` — rendered as muted looping `<video>`), and `.pdf` filenames (in order of display)
 
 **Note:** You can also use the old format with `imageCount` (for numbered images like `image1.png`, `image2.png`, etc.), but specifying filenames directly gives you more control.
 

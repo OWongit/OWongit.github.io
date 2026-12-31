@@ -3,10 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Owen Wilhere — Electrical and Computer Engineer specializing in embedded hardware design, PCB layout, high-voltage controls, RF, and firmware.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Owen Wilhere — Electrical &amp; Computer Engineer">
+    <meta property="og:description" content="Bridging physical circuits and low-level code through embedded hardware design and firmware development.">
+    <meta property="og:url" content="https://owongit.github.io/">
+    <meta property="og:image" content="https://owongit.github.io/og-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Owen Wilhere — Electrical &amp; Computer Engineer">
+    <meta name="twitter:description" content="Bridging physical circuits and low-level code through embedded hardware design and firmware development.">
+    <meta name="twitter:image" content="https://owongit.github.io/og-preview.png">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
     <title>Owen Wilhere - Portfolio</title>
     <style>
         /* ---------------------------------------------------------------
@@ -33,8 +45,10 @@
             --ui-accent-hover: #6aa8ff;
             --ui-accent-soft: rgba(0, 111, 255, 0.14);
 
-            --ui-radius: 8px;
-            --ui-radius-sm: 4px;
+            --ui-radius: 0px;
+            --ui-radius-sm: 0px;
+
+            --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
             /* IBM Carbon, for the hero wash. The dark end of Carbon's blue ramp
                keeps the gradient from lifting the surface enough to hurt contrast,
@@ -77,7 +91,7 @@
             padding: 0 20px;
         }
 
-        /* Hero Section */
+        /* Hero Section — compact editorial two-column header */
         .hero {
             background-color: var(--ui-surface);
             background-image:
@@ -85,50 +99,63 @@
                 linear-gradient(135deg, rgba(0, 29, 108, 0.72) 0%, rgba(0, 17, 65, 0.45) 34%, rgba(0, 17, 65, 0) 74%);
             border-bottom: 1px solid var(--ui-border);
             color: var(--ui-text);
-            padding: 72px 20px;
-            text-align: center;
-            margin-bottom: 48px;
+            padding: 44px 0 36px;
+            margin-bottom: 0;
+            text-align: left;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 24px 48px;
+            align-items: end;
         }
 
         .hero h1 {
-            font-size: 2.75rem;
-            margin-bottom: 8px;
+            font-size: 2.35rem;
+            line-height: 1.12;
+            margin-bottom: 4px;
             font-weight: 600;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.025em;
             color: var(--ui-text);
         }
 
-        /* A touch lighter than --ui-text-muted: the wash lifts the surface
-           just enough that the UniFi grey would slip under 4.5:1 here */
         .hero .position {
-            font-size: 1.15rem;
-            margin-bottom: 20px;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
             font-weight: 400;
             color: #a2a7ae;
         }
 
         .hero .bio {
-            font-size: 1rem;
-            max-width: 660px;
-            margin: 0 auto 28px;
+            font-size: 0.95rem;
+            max-width: 560px;
+            margin: 0 0 18px;
             color: var(--ui-text-body);
-            line-height: 1.7;
+            line-height: 1.65;
         }
 
         .hero .contact-info {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 24px;
-            margin-bottom: 28px;
-            font-size: 0.9rem;
+            justify-content: flex-start;
+            gap: 8px 22px;
+            margin-bottom: 0;
+            font-size: 0.84rem;
             color: #a2a7ae;
         }
 
         .hero .contact-info span {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
+        }
+
+        .hero .contact-icon {
+            width: 14px;
+            height: 14px;
+            color: #8f95a0;
+            flex-shrink: 0;
         }
 
         .hero .contact-info a {
@@ -142,58 +169,171 @@
             text-decoration: underline;
         }
 
-        .hero .social-links {
+        .hero-actions {
             display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 24px;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
         }
 
-        .hero .social-links a {
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             color: var(--ui-text);
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.875rem;
             font-weight: 500;
-            padding: 8px 20px;
+            padding: 9px 18px;
             border: 1px solid var(--ui-border-strong);
             border-radius: var(--ui-radius-sm);
+            background-color: rgba(20, 21, 23, 0.25);
             transition: border-color 0.15s, background-color 0.15s, color 0.15s;
         }
 
-        .hero .social-links a:hover {
+        .action-link:hover {
             background-color: var(--ui-surface-2);
             border-color: var(--ui-accent);
             color: var(--ui-accent-text);
         }
 
-        .hero .pdf-button {
-            background-color: var(--ui-accent);
-            color: #ffffff;
-            border: none;
-            border-radius: var(--ui-radius-sm);
-            padding: 10px 22px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            font-weight: 500;
-            transition: background-color 0.15s;
-            margin-top: 4px;
+        /* Split Resume CTA: primary view in new tab + quiet download button */
+        .resume-split {
+            display: inline-flex;
+            align-items: stretch;
         }
 
-        .hero .pdf-button:hover {
+        .resume-view {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--ui-accent);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 9px 16px;
+            border-radius: var(--ui-radius-sm) 0 0 var(--ui-radius-sm);
+            transition: background-color 0.15s;
+        }
+
+        .resume-view:hover {
             background-color: var(--ui-accent-hover);
+        }
+
+        .resume-dl {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            background-color: var(--ui-accent);
+            color: #ffffff;
+            text-decoration: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 0 var(--ui-radius-sm) var(--ui-radius-sm) 0;
+            transition: background-color 0.15s;
+        }
+
+        .resume-dl:hover {
+            background-color: var(--ui-accent-hover);
+        }
+
+        .resume-dl svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .action-link:focus-visible,
+        .resume-view:focus-visible,
+        .resume-dl:focus-visible,
+        .filter-pill:focus-visible {
+            outline: 2px solid var(--ui-accent-hover);
+            outline-offset: 2px;
+        }
+
+        /* Minimal Sticky Filter Bar */
+        .filter-bar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(20, 21, 23, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--ui-border);
+        }
+
+        .filter-bar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-top: 11px;
+            padding-bottom: 11px;
+        }
+
+        .filter-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 1px 0;
+        }
+
+        .filter-pills::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+            background-color: transparent;
+            color: var(--ui-text-body);
+            border: 1px solid var(--ui-border);
+            border-radius: var(--ui-radius-sm);
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--ui-border-strong);
+            background-color: var(--ui-surface);
+            color: var(--ui-text);
+        }
+
+        .filter-pill.is-active {
+            background-color: var(--ui-accent-soft);
+            border-color: var(--ui-accent);
+            color: var(--ui-text);
+        }
+
+        .filter-count {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--ui-text-muted);
+        }
+
+        .filter-pill.is-active .filter-count {
+            color: var(--ui-accent-text);
+        }
+
+        .filter-status {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--ui-text-muted);
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         /* Portfolio Section */
         .portfolio {
-            padding: 24px 0 40px;
-        }
-
-        .portfolio h2 {
-            text-align: center;
-            font-size: 1.75rem;
-            font-weight: 600;
-            margin-bottom: 40px;
-            color: var(--ui-text);
+            padding: 32px 0 40px;
         }
 
         .project {
@@ -204,22 +344,61 @@
             margin-bottom: 24px;
         }
 
+        .project[hidden] {
+            display: none;
+        }
+
+        .project-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .project-index {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--ui-accent-text);
+            letter-spacing: 0.04em;
+        }
+
         .project-title {
             font-size: 1.5rem;
             font-weight: 600;
-            letter-spacing: -0.01em;
-            margin-bottom: 6px;
+            letter-spacing: -0.015em;
+            margin-bottom: 12px;
             color: var(--ui-text);
         }
 
-        /* Small uppercase meta label, the way UniFi tags a panel */
+        /* Small uppercase monospace meta label, like an instrument header */
         .project-purpose {
-            font-size: 0.7rem;
-            font-weight: 600;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            margin-bottom: 24px;
             color: var(--ui-text-muted);
+        }
+
+        .project-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 22px;
+        }
+
+        .spec-chip {
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            font-weight: 400;
+            color: #9ea3ad;
+            border: 1px solid var(--ui-border);
+            background-color: rgba(20, 21, 23, 0.45);
+            border-radius: var(--ui-radius-sm);
+            padding: 2px 8px;
+            line-height: 1.5;
+            letter-spacing: 0.01em;
         }
 
         .project-description {
@@ -259,7 +438,8 @@
         }
 
         .project-text-content .image-list li::marker {
-            font-weight: 600;
+            font-family: var(--font-mono);
+            font-weight: 500;
             color: var(--ui-accent-text);
         }
 
@@ -346,6 +526,7 @@
             border: 1px solid var(--ui-border);
             border-radius: var(--ui-radius-sm);
             display: block;
+            background-color: var(--ui-bg);
         }
 
         .project-image-item {
@@ -360,12 +541,16 @@
             position: absolute;
             top: 8px;
             left: 8px;
-            background-color: var(--ui-accent);
-            color: #ffffff;
+            background-color: rgba(20, 21, 23, 0.82);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--ui-text);
             padding: 2px 8px;
             border-radius: var(--ui-radius-sm);
-            font-weight: 600;
-            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            font-weight: 500;
+            font-size: 0.72rem;
             line-height: 1.5;
             z-index: 10;
         }
@@ -428,13 +613,16 @@
             position: absolute;
             top: 8px;
             right: 8px;
-            background-color: rgba(20, 21, 23, 0.85);
-            border: 1px solid var(--ui-border-strong);
+            background-color: rgba(20, 21, 23, 0.82);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             color: var(--ui-text);
             padding: 2px 8px;
             border-radius: var(--ui-radius-sm);
+            font-family: var(--font-mono);
             font-weight: 500;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             line-height: 1.6;
             letter-spacing: 0.02em;
             z-index: 10;
@@ -472,27 +660,88 @@
             color: var(--ui-accent-text);
         }
 
+        /* Minimal Footer */
+        .site-footer {
+            border-top: 1px solid var(--ui-border);
+            padding: 28px 0 40px;
+            margin-top: 16px;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 24px;
+            font-size: 0.82rem;
+            color: var(--ui-text-muted);
+        }
+
+        .footer-meta {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 14px;
+        }
+
+        .footer-links a {
+            color: var(--ui-text-body);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .footer-links a:hover {
+            color: var(--ui-accent-text);
+        }
+
+        .footer-sep {
+            color: var(--ui-border-strong);
+            user-select: none;
+        }
+
         /* Responsive Design */
+        @media (max-width: 820px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                align-items: start;
+            }
+        }
+
         @media (max-width: 768px) {
             .hero {
-                padding: 48px 20px;
+                padding: 36px 0 28px;
             }
 
             .hero h1 {
-                font-size: 2rem;
+                font-size: 1.9rem;
             }
 
             .hero .position {
-                font-size: 1rem;
+                font-size: 0.98rem;
             }
 
             .hero .bio {
-                font-size: 0.95rem;
+                font-size: 0.92rem;
             }
 
             .hero .contact-info {
                 flex-direction: column;
-                gap: 10px;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .filter-status {
+                display: none;
+            }
+
+            .portfolio {
+                padding: 24px 0 28px;
             }
 
             .project {
@@ -503,8 +752,17 @@
                 font-size: 1.25rem;
             }
 
-            .project-gallery {
+            .project-gallery,
+            .project-gallery[class*="grid-"] {
                 grid-template-columns: 1fr;
+            }
+
+            .project-gallery.grid-5 .project-image-item:nth-child(n) {
+                grid-column: auto;
+            }
+
+            .site-footer {
+                padding: 24px 0 32px;
             }
         }
 
@@ -519,7 +777,9 @@
                 color: #000000;
             }
 
-            .hero {
+            .hero,
+            .filter-bar,
+            .site-footer {
                 display: none;
             }
 
@@ -528,6 +788,10 @@
                 border-color: #cccccc;
                 page-break-inside: avoid;
                 break-inside: avoid;
+            }
+
+            .project[hidden] {
+                display: block;
             }
 
             .project-title,
@@ -550,35 +814,88 @@
 </head>
 <body>
     <!-- Hero/Title Section -->
-    <section class="hero">
+    <header class="hero">
         <div class="container">
-            <h1 id="name">Owen Wilhere</h1>
-            <p class="position" id="position">Electrical and Computer Engineer</p>
-            <p class="bio" id="bio">Bridging physical circuits and low-level code through embedded hardware design and firmware development.</p>
-            
-            <div class="contact-info">
-                <span id="email">📧 <a href="mailto:owenwilhere@gmail.com">owenwilhere@gmail.com</a></span>
-                <span id="phone">📞 <a href="tel:3605843938">(360) 584-3938</a></span>
-                <span id="location">📍 Greater Area of New York City</span>
+            <div class="hero-grid">
+                <div class="hero-identity">
+                    <h1 id="name">Owen Wilhere</h1>
+                    <p class="position" id="position">Electrical and Computer Engineer</p>
+                    <p class="bio" id="bio">Bridging physical circuits and low-level code through embedded hardware design and firmware development.</p>
+
+                    <div class="contact-info">
+                        <span id="email">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14"/>
+                                <path d="m3 7 9 6 9-6"/>
+                            </svg>
+                            <a href="mailto:owenwilhere@gmail.com">owenwilhere@gmail.com</a>
+                        </span>
+                        <span id="phone">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            <a href="tel:3605843938">(360) 584-3938</a>
+                        </span>
+                        <span id="location">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            Greater New York City Area
+                        </span>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a class="action-link" href="https://www.linkedin.com/in/owenwilhere/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a class="action-link" href="https://github.com/OWongit" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <div class="resume-split">
+                        <a class="resume-view" href="Owen_Wilhere_Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
+                        <a class="resume-dl" href="Owen_Wilhere_Resume.pdf" download="Owen_Wilhere_Resume.pdf" title="Download Resume as PDF" aria-label="Download Resume as PDF">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
             </div>
-            
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/owenwilhere/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="https://github.com/OWongit" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
-            
-            <button class="pdf-button" onclick="downloadResume()">Download Resume as PDF</button>
         </div>
-    </section>
+    </header>
+
+    <!-- Minimal Sticky Category Filter Bar -->
+    <nav class="filter-bar" id="filter-bar" aria-label="Filter projects">
+        <div class="container filter-bar-inner">
+            <div class="filter-pills" id="filter-pills" role="group" aria-label="Project categories"></div>
+            <span class="filter-status" id="filter-status"></span>
+        </div>
+    </nav>
 
     <!-- Portfolio Section -->
-    <section class="portfolio">
+    <main class="portfolio" id="portfolio-section">
         <div class="container">
             <div id="portfolio-projects">
                 <!-- Projects will be dynamically generated here -->
             </div>
         </div>
-    </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span class="footer-meta">Owen Wilhere &middot; Greater New York City Area</span>
+            <div class="footer-links">
+                <a href="mailto:owenwilhere@gmail.com">Email</a>
+                <span class="footer-sep" aria-hidden="true">&middot;</span>
+                <a href="https://www.linkedin.com/in/owenwilhere/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <span class="footer-sep" aria-hidden="true">&middot;</span>
+                <a href="https://github.com/OWongit" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span class="footer-sep" aria-hidden="true">&middot;</span>
+                <a href="https://github.com/OWongit/OWongit.github.io" target="_blank" rel="noopener noreferrer">Site Source</a>
+            </div>
+        </div>
+    </footer>
 
     <script>
         // pdf.js is loaded on demand, only when a project actually contains a PDF
@@ -586,8 +903,12 @@
         const PDFJS_SCRIPT = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.min.js`;
         const PDFJS_WORKER = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.js`;
 
+        // Preferred ordering for built-in filter pills; any extra tags added to projects.json follow in appearance order
+        const PREFERRED_TAG_ORDER = ['Hardware & RF', 'Embedded & Controls', 'Software'];
+
         let pdfjsPromise = null;
         const pdfDocumentCache = new Map();
+        let videoObserver = null;
 
         function escapeHtml(value) {
             return String(value)
@@ -600,6 +921,14 @@
 
         function isPdfFile(name) {
             return /\.pdf$/i.test(String(name).trim());
+        }
+
+        function isVideoFile(name) {
+            return /\.(mp4|webm)$/i.test(String(name).trim());
+        }
+
+        function formatProjectIndex(num) {
+            return String(num).padStart(2, '0');
         }
 
         function loadPdfJs() {
@@ -643,14 +972,9 @@
             return pdfDocumentCache.get(src);
         }
 
-        // A 48x36 in poster has to land in a ~1000 px tile. Rasterizing straight to that size
-        // single-samples the glyphs, so the page is rendered 2x oversize and filtered down here,
-        // giving each output pixel a clean 4-sample average. Two things measurably hurt instead of
-        // help: letting CSS do the shrink (a cheap bilinear tap that skips most source pixels), and
-        // larger factors, which blur more than they resolve.
         const OVERSAMPLE = 2;
-        const MAX_CANVAS_EDGE = 8192;   // browsers refuse canvases larger than this
-        const MAX_CANVAS_PIXELS = 24e6; // and get unhappy well before their area limit
+        const MAX_CANVAS_EDGE = 8192;
+        const MAX_CANVAS_PIXELS = 24e6;
 
         // Render a pdf.js page into a canvas sized for a given CSS width
         async function renderPageToCanvas(page, canvas, cssWidth) {
@@ -658,12 +982,10 @@
             const aspect = unscaled.height / unscaled.width;
             const cssHeight = cssWidth * aspect;
 
-            // The canvas is displayed at CSS size, so device pixels are all that is worth storing
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             const targetWidth = Math.round(cssWidth * dpr);
             const targetHeight = Math.round(cssHeight * dpr);
 
-            // Oversample as far as the canvas limits allow, never below 1:1
             const factor = Math.max(1, Math.min(
                 OVERSAMPLE,
                 MAX_CANVAS_EDGE / targetWidth,
@@ -694,7 +1016,6 @@
             ctx.imageSmoothingEnabled = true;
             ctx.imageSmoothingQuality = 'high';
 
-            // createImageBitmap resizes with a real filter; drawImage is the fallback
             if (typeof createImageBitmap === 'function') {
                 try {
                     const bitmap = await createImageBitmap(offscreen, {
@@ -714,9 +1035,10 @@
 
         // Replace a tile placeholder with a rendered first page
         async function renderPdfThumbnail(container) {
+            if (container.closest('.project[hidden]')) {
+                return;
+            }
             const src = container.dataset.pdfSrc;
-            // Border-box: the placeholder's 1px border is gone once .is-ready lands, so measure
-            // the outer width, which is what the canvas ends up filling
             const width = Math.max(Math.round(container.getBoundingClientRect().width), 200);
 
             try {
@@ -726,7 +1048,6 @@
                 canvas.className = 'pdf-thumb';
                 await renderPageToCanvas(page, canvas, width);
 
-                // Let the canvas track the grid cell instead of the width it was rendered at
                 canvas.style.width = '100%';
                 canvas.style.height = 'auto';
 
@@ -746,55 +1067,49 @@
             }
         }
 
-        // Thumbnails render one at a time so a project full of PDFs doesn't stall the page
         async function renderPdfThumbnails() {
             const containers = Array.from(document.querySelectorAll('.pdf-thumb-container'));
             for (const container of containers) {
-                await renderPdfThumbnail(container);
+                if (!container.classList.contains('is-ready')) {
+                    await renderPdfThumbnail(container);
+                }
             }
         }
 
-        // Calculate grid class based on image count
         function getGridClass(count) {
             if (count <= 10) {
                 return `grid-${count}`;
             }
-            // For more than 10, use a reasonable default
             if (count <= 12) {
                 return 'grid-12';
             }
-            return 'grid-3'; // Default to 3 columns for many images
+            return 'grid-3';
         }
 
-        // Convert number to lowercase letter (1 -> a, 2 -> b, etc.)
         function numberToLetter(num) {
-            return String.fromCharCode(96 + num); // 97 is 'a' in ASCII
+            return String.fromCharCode(96 + num);
         }
 
-        // Convert letter to number (a -> 1, b -> 2, etc.)
         function letterToNumber(letter) {
             return letter.charCodeAt(0) - 96;
         }
 
-        // Parse description text file
         function parseDescription(text) {
             const lines = text.split('\n');
             const mainDescription = [];
             const imageSections = [];
-            
+
             let currentImageSection = null;
-            
+
             lines.forEach(line => {
                 const trimmedLine = line.trim();
                 if (!trimmedLine) return;
-                
-                // Check if line starts with "Image X:" or "a:", "a.", "b:", "b.", etc.
+
                 const imageMatch = trimmedLine.match(/^Image\s+(\d+):\s*(.*)$/i);
                 const letterColonMatch = trimmedLine.match(/^([a-z]):\s*(.*)$/i);
                 const letterPeriodMatch = trimmedLine.match(/^([a-z])\.\s*(.*)$/i);
-                
+
                 if (imageMatch) {
-                    // Old format: "Image X:"
                     if (currentImageSection) {
                         imageSections.push(currentImageSection);
                     }
@@ -805,7 +1120,6 @@
                         description: imageMatch[2] || ''
                     };
                 } else if (letterColonMatch) {
-                    // Format: "a:", "b:", etc.
                     if (currentImageSection) {
                         imageSections.push(currentImageSection);
                     }
@@ -816,7 +1130,6 @@
                         description: letterColonMatch[2] || ''
                     };
                 } else if (letterPeriodMatch) {
-                    // Format: "a.", "b.", etc.
                     if (currentImageSection) {
                         imageSections.push(currentImageSection);
                     }
@@ -827,33 +1140,152 @@
                         description: letterPeriodMatch[2] || ''
                     };
                 } else if (currentImageSection) {
-                    // Continue current image section
                     currentImageSection.description += (currentImageSection.description ? ' ' : '') + trimmedLine;
                 } else {
-                    // Main description text
                     mainDescription.push(trimmedLine);
                 }
             });
-            
-            // Don't forget the last image section
+
             if (currentImageSection) {
                 imageSections.push(currentImageSection);
             }
-            
+
             return {
                 mainDescription: mainDescription.join('\n'),
                 imageSections: imageSections.sort((a, b) => a.number - b.number)
             };
         }
 
-        // Load project data from folder structure
+        function observeVideos() {
+            const videos = Array.from(document.querySelectorAll('.project video'));
+            if (videoObserver) {
+                videoObserver.disconnect();
+            }
+            if (!('IntersectionObserver' in window)) {
+                return;
+            }
+            videoObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    const video = entry.target;
+                    const card = video.closest('.project');
+                    if (entry.isIntersecting && card && !card.hidden) {
+                        video.play().catch(() => {});
+                    } else {
+                        video.pause();
+                    }
+                });
+            }, { rootMargin: '200px 0px' });
+
+            videos.forEach(video => videoObserver.observe(video));
+        }
+
+        function collectOrderedTags(projects) {
+            const found = new Set();
+            const custom = [];
+            projects.forEach(project => {
+                project.tags.forEach(tag => {
+                    if (!found.has(tag)) {
+                        found.add(tag);
+                        if (!PREFERRED_TAG_ORDER.includes(tag)) {
+                            custom.push(tag);
+                        }
+                    }
+                });
+            });
+            const preferred = PREFERRED_TAG_ORDER.filter(tag => found.has(tag));
+            return preferred.concat(custom);
+        }
+
+        function buildFilterBar(projects, cards) {
+            const filterBar = document.getElementById('filter-bar');
+            const pillsContainer = document.getElementById('filter-pills');
+            const statusEl = document.getElementById('filter-status');
+
+            const orderedTags = collectOrderedTags(projects);
+            if (orderedTags.length === 0) {
+                filterBar.hidden = true;
+                return;
+            }
+
+            const counts = new Map();
+            orderedTags.forEach(tag => counts.set(tag, 0));
+            projects.forEach(project => {
+                project.tags.forEach(tag => {
+                    counts.set(tag, (counts.get(tag) || 0) + 1);
+                });
+            });
+
+            const items = [{ label: 'All', value: 'ALL', count: projects.length }].concat(
+                orderedTags.map(tag => ({ label: tag, value: tag, count: counts.get(tag) }))
+            );
+
+            pillsContainer.innerHTML = '';
+            items.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = item.value === 'ALL' ? 'filter-pill is-active' : 'filter-pill';
+                btn.dataset.filter = item.value;
+                btn.setAttribute('aria-pressed', item.value === 'ALL' ? 'true' : 'false');
+                btn.innerHTML = `${escapeHtml(item.label)} <span class="filter-count">${item.count}</span>`;
+                btn.addEventListener('click', () => applyFilter(item.value, false));
+                pillsContainer.appendChild(btn);
+            });
+
+            function applyFilter(selectedTag, isInitial) {
+                let visibleCount = 0;
+                cards.forEach((card, idx) => {
+                    const projectTags = projects[idx].tags;
+                    const matches = selectedTag === 'ALL' || projectTags.includes(selectedTag);
+                    card.hidden = !matches;
+
+                    if (matches) {
+                        visibleCount += 1;
+                        const indexEl = card.querySelector('.project-index');
+                        if (indexEl) {
+                            indexEl.textContent = formatProjectIndex(visibleCount);
+                        }
+                        card.querySelectorAll('video').forEach(v => {
+                            v.play().catch(() => {});
+                        });
+                        card.querySelectorAll('.pdf-thumb-container').forEach(container => {
+                            if (!container.classList.contains('is-ready')) {
+                                renderPdfThumbnail(container);
+                            }
+                        });
+                    } else {
+                        card.querySelectorAll('video').forEach(v => v.pause());
+                    }
+                });
+
+                pillsContainer.querySelectorAll('.filter-pill').forEach(btn => {
+                    const active = btn.dataset.filter === selectedTag;
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                });
+
+                statusEl.textContent = selectedTag === 'ALL'
+                    ? `${projects.length} projects`
+                    : `${visibleCount} / ${projects.length} projects`;
+
+                if (!isInitial) {
+                    const section = document.getElementById('portfolio-section');
+                    const barHeight = filterBar.getBoundingClientRect().height;
+                    const sectionTop = section.getBoundingClientRect().top + window.scrollY - barHeight;
+                    if (window.scrollY > sectionTop) {
+                        window.scrollTo({ top: Math.max(0, sectionTop), behavior: 'smooth' });
+                    }
+                }
+            }
+
+            applyFilter('ALL', true);
+        }
+
         async function loadProject(projectData) {
             const projectPath = `projects/${projectData.id}`;
-            
-            // Load description text file
+
             let descriptionText = '';
             let parsedDescription = { mainDescription: '', imageSections: [] };
-            
+
             try {
                 const response = await fetch(`${projectPath}/description.txt`);
                 if (response.ok) {
@@ -864,20 +1296,19 @@
                 console.error(`Error loading description for ${projectData.id}:`, error);
             }
 
-            // Generate image paths - support both new format (images array) and old format (imageCount)
             const images = [];
             if (projectData.images && Array.isArray(projectData.images)) {
-                // New format: explicit image filenames
                 projectData.images.forEach((imageName, index) => {
+                    const mediaType = isPdfFile(imageName)
+                        ? 'pdf'
+                        : (isVideoFile(imageName) ? 'video' : 'image');
                     images.push({
                         src: `${projectPath}/${imageName}`,
                         alt: `${projectData.title} - Image ${index + 1}`,
-                        type: isPdfFile(imageName) ? 'pdf' : 'image'
+                        type: mediaType
                     });
                 });
             } else {
-                // Old format: numbered images (backward compatibility)
-                // Supports both PNG and GIF files
                 const imageCount = projectData.imageCount || 4;
                 for (let i = 1; i <= imageCount; i++) {
                     images.push({
@@ -889,37 +1320,46 @@
                 }
             }
 
+            const tags = Array.isArray(projectData.tags)
+                ? projectData.tags.map(t => String(t).trim()).filter(Boolean)
+                : [];
+            const specs = Array.isArray(projectData.specs)
+                ? projectData.specs.map(s => String(s).trim()).filter(Boolean)
+                : [];
+
             return {
                 title: projectData.title,
                 purpose: projectData.purpose || '',
+                tags: tags,
+                specs: specs,
                 mainDescription: parsedDescription.mainDescription,
                 imageSections: parsedDescription.imageSections,
                 images: images,
-                githubLink: projectData.githubLink
+                githubLink: projectData.githubLink,
+                websiteLink: projectData.websiteLink
             };
         }
 
-        // Render portfolio projects
         async function renderProjects() {
             const container = document.getElementById('portfolio-projects');
             container.innerHTML = '<p>Loading projects...</p>';
 
             try {
-                // Load projects manifest
                 const response = await fetch('projects/projects.json');
                 if (!response.ok) {
                     throw new Error('Failed to load projects.json');
                 }
-                
+
                 const projectsManifest = await response.json();
                 const projects = await Promise.all(
                     projectsManifest.map(projectData => loadProject(projectData))
                 );
 
                 container.innerHTML = '';
+                const cards = [];
 
-                projects.forEach(project => {
-                    const projectDiv = document.createElement('div');
+                projects.forEach((project, projectIndex) => {
+                    const projectDiv = document.createElement('article');
                     projectDiv.className = 'project';
 
                     const imageCount = project.images.length;
@@ -927,14 +1367,12 @@
 
                     let imagesHTML = '';
                     project.images.forEach((image, index) => {
-                        const letter = String.fromCharCode(97 + index); // 97 is 'a' in ASCII
+                        const letter = String.fromCharCode(97 + index);
                         const src = escapeHtml(image.src);
                         const alt = escapeHtml(image.alt);
 
                         let mediaHTML;
                         if (image.type === 'pdf') {
-                            // PDFs can't go in an <img>; pdf.js paints page 1 into a canvas
-                            // instead, and the tile links out to the file itself
                             mediaHTML = `
                                 <a class="pdf-link" href="${src}" target="_blank" rel="noopener noreferrer"
                                    title="Open in a new tab" aria-label="Open ${alt} in a new tab">
@@ -944,13 +1382,17 @@
                                 </a>
                                 <div class="pdf-badge">PDF &#8599;</div>
                             `;
+                        } else if (image.type === 'video') {
+                            mediaHTML = `
+                                <video src="${src}" class="project-image" autoplay loop muted playsinline preload="metadata" aria-label="${alt}"></video>
+                            `;
                         } else {
-                            // If srcGif exists (old format with both PNG and GIF), try PNG first, then GIF
-                            const errorHandler = image.srcGif 
+                            const loadingAttr = projectIndex === 0 ? 'eager' : 'lazy';
+                            const errorHandler = image.srcGif
                                 ? `this.onerror=null; this.src='${image.srcGif}';`
                                 : `this.src='https://via.placeholder.com/600x400/cccccc/666666?text=Image+${index + 1}+Not+Found';`;
                             mediaHTML = `
-                                <img src="${src}" alt="${alt}" class="project-image" 
+                                <img src="${src}" alt="${alt}" class="project-image" loading="${loadingAttr}" decoding="async"
                                      onerror="${errorHandler}">
                             `;
                         }
@@ -963,64 +1405,80 @@
                         `;
                     });
 
-                    // Format description text (displayed after images)
+                    let specsHTML = '';
+                    if (project.specs.length > 0) {
+                        specsHTML = `<div class="project-specs">${project.specs.map(spec => `<span class="spec-chip">${escapeHtml(spec)}</span>`).join('')}</div>`;
+                    }
+
                     let textContentHTML = '';
                     if (project.mainDescription || project.imageSections.length > 0) {
                         textContentHTML = '<div class="project-text-content">';
-                        
-                        // Main description
+
                         if (project.mainDescription) {
                             textContentHTML += `<p class="main-description">${project.mainDescription.replace(/\n/g, '<br>')}</p>`;
                         }
-                        
-                        // Image descriptions as proper list items
+
                         if (project.imageSections.length > 0) {
                             textContentHTML += '<ol class="image-list" type="a">';
                             project.imageSections.forEach(imgSection => {
-                                // Remove the letter prefix if it exists in the description
                                 let description = imgSection.description.trim();
-                                // Remove patterns like "a. ", "b. " at the start
                                 description = description.replace(/^[a-z]\.\s*/i, '');
                                 textContentHTML += `<li>${description}</li>`;
                             });
                             textContentHTML += '</ol>';
                         }
-                        
+
                         textContentHTML += '</div>';
                     }
 
-                    let githubLinkHTML = '';
-                    // Check if githubLink exists and is not null/empty
-                    const hasGithubLink = project.githubLink && 
-                                         project.githubLink !== null && 
-                                         project.githubLink !== 'null' && 
+                    let projectLinksHTML = '';
+                    const hasWebsiteLink = project.websiteLink &&
+                                           project.websiteLink !== null &&
+                                           project.websiteLink !== 'null' &&
+                                           String(project.websiteLink).trim() !== '';
+                    const hasGithubLink = project.githubLink &&
+                                         project.githubLink !== null &&
+                                         project.githubLink !== 'null' &&
                                          String(project.githubLink).trim() !== '';
-                    if (hasGithubLink) {
-                        githubLinkHTML = `
+                    if (hasWebsiteLink || hasGithubLink) {
+                        let linksInner = '';
+                        if (hasWebsiteLink) {
+                            linksInner += `<a href="${escapeHtml(String(project.websiteLink).trim())}" target="_blank" rel="noopener noreferrer">Visit Website</a>`;
+                        }
+                        if (hasGithubLink) {
+                            linksInner += `<a href="${escapeHtml(String(project.githubLink).trim())}" target="_blank" rel="noopener noreferrer">View on GitHub</a>`;
+                        }
+                        projectLinksHTML = `
                             <div class="project-links">
-                                <a href="${project.githubLink}" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                                ${linksInner}
                             </div>
                         `;
                     }
 
-                    let purposeHTML = '';
-                    if (project.purpose) {
-                        purposeHTML = `<p class="project-purpose">${project.purpose}</p>`;
-                    }
+                    const purposeHTML = project.purpose
+                        ? `<p class="project-purpose">${escapeHtml(project.purpose)}</p>`
+                        : '';
 
                     projectDiv.innerHTML = `
-                        <h3 class="project-title">${project.title}</h3>
-                        ${purposeHTML}
+                        <div class="project-meta">
+                            <span class="project-index">${formatProjectIndex(projectIndex + 1)}</span>
+                            ${purposeHTML}
+                        </div>
+                        <h3 class="project-title">${escapeHtml(project.title)}</h3>
+                        ${specsHTML}
                         <div class="project-gallery ${gridClass}">
                             ${imagesHTML}
                         </div>
                         ${textContentHTML}
-                        ${githubLinkHTML}
+                        ${projectLinksHTML}
                     `;
 
                     container.appendChild(projectDiv);
+                    cards.push(projectDiv);
                 });
 
+                buildFilterBar(projects, cards);
+                observeVideos();
                 renderPdfThumbnails();
             } catch (error) {
                 console.error('Error loading projects:', error);
@@ -1028,7 +1486,6 @@
             }
         }
 
-        // Thumbnails are raster canvases, so re-render them when the layout changes size
         function watchThumbnailResizes() {
             let resizeTimer = null;
             window.addEventListener('resize', () => {
@@ -1044,20 +1501,6 @@
             });
         }
 
-        // Resume Download Functionality
-        function downloadResume() {
-            // Create a temporary anchor element to download the PDF file
-            const link = document.createElement('a');
-            link.href = 'Owen_Wilhere_Resume.pdf';
-            link.download = 'Owen_Wilhere_Resume.pdf';
-            
-            // Append to body, click, and remove
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
-        // Initialize on page load
         document.addEventListener('DOMContentLoaded', () => {
             watchThumbnailResizes();
             renderProjects();
