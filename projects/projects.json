@@ -3,6 +3,8 @@
         "id": "DAQ_Rev2",
         "title": "Improved Data Acquisition System Rev 2 - Hardware",
         "purpose": "Society for Advanced Rocket Propulsion",
+        "tags": ["Hardware & RF", "Embedded & Controls"],
+        "specs": ["Analog Front-End", "Custom Power Architecture", "Multi-Layer PCB", "Embedded Hardware"],
         "githubLink": "https://github.com/OWongit/DAQ_Hardware",
         "images": [
             "SCHEMATIC.png",
@@ -15,48 +17,58 @@
         "id": "DAQ_GUI",
         "title": "Improved Data Acquisition System Rev 2 - Software",
         "purpose": "Society for Advanced Rocket Propulsion",
+        "tags": ["Embedded & Controls", "Software"],
+        "specs": ["Embedded Linux", "Real-Time Telemetry", "Web Dashboard", "Data Logging"],
         "githubLink": "https://github.com/OWongit/DAQ_software",
         "images": [
-            "GUI.gif",
-            "Command_Central.png"
+            "GUI.mp4",
+            "Command_Central.webp"
         ]
     },
     {
         "id": "DAQ_Enclosure",
         "title": "Improved Data Acquisition System Rev 2 - Enclosure",
         "purpose": "Society for Advanced Rocket Propulsion",
+        "tags": ["Hardware & RF"],
+        "specs": ["Power Distribution", "Ruggedized Packaging", "Harnessing & I/O", "Field Deployment"],
         "githubLink": "",
         "images": [
-            "internals.png",
-            "connectors.png"
+            "internals.webp",
+            "connectors.webp"
         ]
     },
     {
         "id": "Zap_MTS",
         "title": "High Voltage Capacitor Test Controller",
         "purpose": "Zap Energy, Inc.",
+        "tags": ["Hardware & RF", "Embedded & Controls"],
+        "specs": ["High-Voltage Controls", "Pulsed Power", "Hardware Integration", "Test Stand Automation"],
         "githubLink": "",
         "images": [
             "LabVIEW_GUI.png",
-            "Bank Q.png",
-            "Bank Q HVMs.png",
-            "Bank Q Controls Circuit.png"
+            "Bank Q.webp",
+            "Bank Q HVMs.webp",
+            "Bank Q Controls Circuit.webp"
         ]
     },
     {
         "id": "House_Cams",
         "purpose": "Personal Project",
         "title": "Unifi Viewport Alternative - Security Cam Display",
+        "tags": ["Embedded & Controls", "Software"],
+        "specs": ["Embedded Linux", "Video Streaming", "Event Automation", "Desktop UI"],
         "githubLink": "https://github.com/OWongit/Unifi-Viewport-Alternative",
         "images": [
-            "cams_vid.gif",
-            "MONITOR.png"
+            "cams_vid.mp4",
+            "MONITOR.webp"
         ]
     },
     {
         "id": "Blue Origin",
         "purpose": "University of Washington and Blue Origin Senior Capstone",
         "title": "Evaluation of High-Frequency Substrates for Antenna Designs",
+        "tags": ["Hardware & RF"],
+        "specs": ["RF & Antenna Design", "EM Simulation", "VNA Characterization", "Design Optimization"],
         "githubLink": "",
         "images": [
             "Blue-Origin-EVALUATION-OF-HIGH-FREQUENCY-SUBSTRATES-1.pdf"
@@ -66,45 +78,54 @@
         "id": "DebugStream",
         "purpose": "Zonar Systems, Inc.",
         "title": "Debug Terminal for Telematics Control Unit",
+        "tags": ["Embedded & Controls", "Software"],
+        "specs": ["Serial Diagnostics", "Embedded Tooling", "Desktop Application", "QA Automation"],
         "githubLink": "",
         "images": [
             "DebugStream_GUI.png",
-            "V4.png"
+            "V4.webp"
         ]
     },
     {
         "id": "Relay_Switch",
         "title": "Valve Actuation Switch for Launch Controller",
         "purpose": "Society for Advanced Rocket Propulsion",
+        "tags": ["Hardware & RF", "Embedded & Controls"],
+        "specs": ["PCB Design", "Switching Electronics", "Fault Protection", "Modular Hardware"],
         "githubLink": "https://github.com/OWongit/Relay-Switch-for-Launch-Controller",
         "images": [
-            "OLD_CONTROLLER.png",
+            "OLD_CONTROLLER.webp",
             "SCHEMATIC.png",
             "LAYOUT.png",
-            "BACK_PIC.png"
+            "BACK_PIC.webp"
         ]
     },
     {
-        "id": "PolyBot",
-        "title": "Polymarket Quantitative Analysis Scanner",
+        "id": "Circuit_Streak",
+        "title": "Circuit Streak - Circuit Analysis Platform & Ops Pipeline",
         "purpose": "Personal Project",
-        "githubLink": "https://github.com/OWongit/PolyBotScan",
+        "tags": ["Software"],
+        "specs": ["Full-Stack Web App", "Circuit Simulation", "Media Automation", "Analytics & Cloud Ops"],
+        "githubLink": "",
+        "websiteLink": "https://circuitstreak.com",
         "images": [
-            "BUY_LIST.png",
-            "SETTINGS.png",
-            "SHEET.png",
-            "CODE_SNIPPET.png"
+            "HOME.mp4",
+            "PROBLEM.mp4",
+            "CONTENT_ENGINE.mp4",
+            "OPS_DASHBOARD.png"
         ]
-    },    
+    },
     {
         "id": "SARP_LabVIEW",
         "purpose": "Society for Advanced Rocket Propulsion",
         "title": "Real-Time Monitoring of Rocket Engine",
+        "tags": ["Embedded & Controls"],
+        "specs": ["Data Acquisition", "Real-Time Telemetry", "Sensor Integration", "Test Stand Software"],
         "githubLink": "",
         "images": [
             "ARCHITECTURE.png",
             "GUI.png",
-            "WIRES.png",
+            "WIRES.webp",
             "ENGINE.png"
         ]
     },
@@ -112,20 +133,14 @@
         "id": "Business_Card",
         "purpose": "Personal Project",
         "title": "PCB Business Card with NFC",
+        "tags": ["Hardware & RF"],
+        "specs": ["RF & NFC Hardware", "Energy Harvesting", "PCB Design", "Compact Electronics"],
         "githubLink": "https://github.com/OWongit/PCB_Business_Card",
         "images": [
             "SCHEMATIC.png",
             "LAYOUT.png",
-            "FRONT.png",
+            "FRONT.webp",
             "NFC.png"
         ]
-    },
-    {
-        "id": "portfolio",
-        "purpose": "Personal Project",
-        "title": "Portfolio (This Website)",
-        "githubLink": "https://github.com/OWongit/OWongit.github.io",
-        "images": []
     }
 ]
-
